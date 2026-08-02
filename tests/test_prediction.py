@@ -21,13 +21,12 @@ from ml_model.predict import (
 # ------------------------------------------------------------
 # Model loading
 # ------------------------------------------------------------
-def test_load_model_returns_dict():
-    """Should load the real model.pkl and return a dict."""
-    result = load_model()
-    assert result is not None
-    assert "pipeline" in result
-    assert "label_encoder" in result
-    assert "feature_metadata" in result
+def test_load_model_returns_dict(model_bundle):
+    """Should load model.pkl and return a dict with expected keys."""
+    assert model_bundle is not None
+    assert "pipeline" in model_bundle
+    assert "label_encoder" in model_bundle
+    assert "feature_metadata" in model_bundle
 
 
 def test_load_model_missing():
@@ -37,11 +36,16 @@ def test_load_model_missing():
 
 
 # ------------------------------------------------------------
-# Prediction
+# Prediction (uses real data, train on the fly so CI works)
 # ------------------------------------------------------------
 @pytest.fixture
-def model_bundle():
-    return load_model()
+def model_bundle(tmp_path):
+    """Train a model in a temp dir and return the loaded bundle."""
+    from ml_model.train import train as train_model
+
+    model_path = tmp_path / "model.pkl"
+    train_model(model_path=model_path)
+    return load_model(model_path)
 
 
 def test_predict_returns_result(model_bundle):
