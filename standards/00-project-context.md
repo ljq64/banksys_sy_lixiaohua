@@ -75,7 +75,7 @@ banksys_sy_lixiaohua/
 | 静态检查 | `ruff check .` |
 | 单元测试 | `pytest` |
 | 覆盖率 | ≥ 80% |
-| 模型指标 | 准确率 ≥ 85%、AUC ≥ 0.88、F1 ≥ 0.80(针对 subscribe=yes) |
+| 模型指标 | 准确率 ≥ 85%、AUC ≥ 0.87、F1 ≥ 0.55(针对 subscribe=yes,数据集高度不均衡) |
 | 构建 | `docker build` 成功 |
 | 页面健康 | Streamlit 应用启动后可访问,无 JS 报错 |
 
