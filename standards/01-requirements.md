@@ -63,12 +63,12 @@
 - AC2: Given 安装了 `requirements.txt` 和 `requirements-dev.txt`,When 执行 `pytest`,Then 至少有 1 条占位测试通过(避免空跑)。
 - AC3: Given 代码已提交到 feature 分支,When 执行 `ruff format --check . && ruff check .`,Then 全部通过,零告警。
 - AC4: Given 代码已推送,When 创建 PR,Then CI 自动运行 ruff 格式检查、静态检查、pytest、覆盖率检查、docker build,全部通过。
-- AC5: Given Dockerfile 存在,When 执行 `docker build -t banksys_sy_lixiaohua .`,Then 构建成功(CI 验证)。
+- AC5: Given Dockerfile 存在,When 执行 `docker build -t banksys_sy_lijiaqi .`,Then 构建成功(CI 验证)。
 - AC6: Given 项目含 `.gitignore`,Then `model.pkl`、`__pycache__/`、`.pytest_cache/`、`*.pyc` 均被排除。
 
 技术备注:
 - 使用 Python 3.11 + Streamlit + scikit-learn + pytest + ruff + Docker。
-- 仓库名称与 Docker 容器名称均为 `banksys_sy_lixiaohua`,端口 8888。
+- 仓库名称与 Docker 容器名称均为 `banksys_sy_lijiaqi`,端口 8888。
 - 本地不强制 Docker,但 CI 必须验证 docker build。模型产物不入 Git。
 - 数据集 `data/train.csv`、`data/test.csv` 入 Git(公开且小)。
 
@@ -152,10 +152,10 @@
 以便 无需配置 Python 环境即可访问完整功能。
 
 验收标准:
-- AC1: Given Docker 已安装,When 执行 `docker build -t banksys_sy_lixiaohua . && docker run -d --name banksys_sy_lixiaohua -p 8888:8888 banksys_sy_lixiaohua`,Then 容器启动成功,无报错退出。
+- AC1: Given Docker 已安装,When 执行 `docker build -t banksys_sy_lijiaqi . && docker run -d --name banksys_sy_lijiaqi -p 8888:8888 banksys_sy_lijiaqi`,Then 容器启动成功,无报错退出。
 - AC2: Given 容器运行中,When 访问 `http://localhost:8888`,Then 应用正常加载,可切换两个页面。
-- AC3: Given 容器运行中,When 执行 `docker logs banksys_sy_lixiaohua`,Then 日志无异常错误。
-- AC4: Given 容器已启动,When 执行 `docker stop banksys_sy_lixiaohua && docker start banksys_sy_lixiaohua`,Then 重启后应用仍可正常访问。
+- AC3: Given 容器运行中,When 执行 `docker logs banksys_sy_lijiaqi`,Then 日志无异常错误。
+- AC4: Given 容器已启动,When 执行 `docker stop banksys_sy_lijiaqi && docker start banksys_sy_lijiaqi`,Then 重启后应用仍可正常访问。
 
 技术备注:
 - Dockerfile 基于 `python:3.11-slim`,安装 requirements.txt。

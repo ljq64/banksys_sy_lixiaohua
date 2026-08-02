@@ -1,4 +1,4 @@
-# banksys_sy_lixiaohua
+# banksys_sy_lijiaqi
 
 银行营销数据分析与认购预测系统。
 
@@ -36,14 +36,14 @@ streamlit run app/main.py --server.port 8888
 ### 4. Docker 部署
 
 ```bash
-docker build -t banksys_sy_lixiaohua .
-docker run -d --name banksys_sy_lixiaohua -p 8888:8888 banksys_sy_lixiaohua
+docker build -t banksys_sy_lijiaqi .
+docker run -d --name banksys_sy_lijiaqi -p 8888:8888 banksys_sy_lijiaqi
 ```
 
 ## 项目结构
 
 ```text
-banksys_sy_lixiaohua/
+banksys_sy_lijiaqi/
 ├── app/                  # Streamlit 应用
 │   ├── main.py           # 入口,页面路由
 │   ├── analysis_page.py  # 数据分析页面
