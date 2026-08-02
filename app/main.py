@@ -3,19 +3,19 @@
 Streamlit entry point with multi-page navigation.
 """
 
+import sys
+from pathlib import Path
+
+# Ensure project root is on sys.path (needed in Docker where Streamlit
+# only adds the script directory, not the project root).
+_project_root = Path(__file__).resolve().parent.parent
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
+
 import streamlit as st
 
-# Import render functions — works both as package (local/pytest) and
-# as script-dir (Docker where app/ is the scripts directory).
-try:
-    from app.analysis_page import render as analysis_render
-    from app.prediction_page import render as prediction_render
-except ImportError:
-    import analysis_page  # type: ignore[import-not-found]
-    import prediction_page  # type: ignore[import-not-found]
-
-    analysis_render = analysis_page.render
-    prediction_render = prediction_page.render
+from app.analysis_page import render as analysis_render
+from app.prediction_page import render as prediction_render
 
 PAGES = {
     "数据分析": analysis_render,
