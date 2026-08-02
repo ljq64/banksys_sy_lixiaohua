@@ -8,32 +8,30 @@
 
 ## 当前状态 (最后更新: 2026-08-02 · by ljq64)
 
-- **阶段**:`初始化`
-- **上一步完成**:已填写 `00-project-context.md` 与 `01-requirements.md`,定义了 5 条用户故事。
-- **下一步 (TODO 第一条)**:开 feature 分支,初始化项目工程结构(依赖、目录、CI)。
+- **阶段**:`开发中 · US-1 工程初始化完成,等待 PR 合并`
+- **上一步完成**:工程初始化 — 目录结构、依赖、Dockerfile、CI workflow、占位 Streamlit 页面、pytest + ruff 本地全绿。
+- **下一步 (TODO 第一条)**:PR 合并 main 后,开始 US-2 数据分析页面开发。
 - **阻塞项**:无
 
 ---
 
 ## 待办清单 (TODO,按优先级)
 
-- [ ] **阶段一:工程初始化 (US-1)**
-  - [ ] 从 `main` 开 `feature/1-project-init` 分支
-  - [ ] 创建 `app/`、`ml_model/`、`tests/` 目录及 `__init__.py`
-  - [ ] 编写 `requirements.txt`(streamlit、pandas、numpy、scikit-learn、plotly、joblib)
-  - [ ] 编写 `requirements-dev.txt`(pytest、pytest-cov、ruff)
-  - [ ] 编写 `.gitignore`(排除 model.pkl、pycache、.pytest_cache)
-  - [ ] 编写 `Dockerfile`(python:3.11-slim + streamlit run,端口 8888)
-  - [ ] 编写 `.github/workflows/ci.yml`(ruff + pytest + docker build)
-  - [ ] 编写 `README.md`(项目说明、启动方式)
-  - [ ] 添加占位测试 `tests/test_init.py` 确保 pytest 不空跑
-  - [ ] 本地自检:ruff + pytest 全绿
-  - [ ] 推送、创建 PR、CI 全绿后合并 main
+- [x] **阶段一:工程初始化 (US-1)** — ✅ 已完成,PR 待合并
+  - [x] 从 `main` 开 `feature/1-project-init` 分支
+  - [x] 创建 `app/`、`ml_model/`、`tests/` 目录及 `__init__.py`
+  - [x] 编写 `requirements.txt`、`requirements-dev.txt`
+  - [x] 编写 `.gitignore`
+  - [x] 编写 `Dockerfile`(python:3.11-slim + streamlit,端口 8888)
+  - [x] 编写 `.github/workflows/ci.yml`(ruff + pytest + docker build)
+  - [x] 编写 `README.md`
+  - [x] 添加 `tests/test_init.py`(2 条测试,覆盖率 95%)
+  - [x] 本地自检:ruff format check + ruff check + pytest --cov 全绿
 
 - [ ] **阶段二:数据分析页面 (US-2)**
   - [ ] 开 `feature/2-analysis-page` 分支
-  - [ ] 实现 `app/main.py`(Streamlit 入口,页面路由/侧边导航)
   - [ ] 实现 `app/analysis_page.py`(数据加载、图表渲染、特征选择交互)
+  - [ ] 更新 `app/main.py` 添加侧边导航
   - [ ] 编写 `tests/test_analysis.py`
   - [ ] 本地自检 + PR + 合并
 
@@ -75,7 +73,7 @@
 
 ## 已知坑 (GOTCHAS)
 
-- 暂无(项目初始化阶段,尚未遇到)
+- 暂无
 
 ---
 
@@ -84,5 +82,6 @@
 - [x] 填写 `00-project-context.md`(2026-08-02)
 - [x] 填写 `01-requirements.md`:5 条用户故事,含验收标准(2026-08-02)
 - [x] 初始化 `PROGRESS.md`:第一批 TODO(2026-08-02)
+- [x] US-1 工程初始化:分支 `feature/1-project-init`,本地 CI 全绿(2026-08-02)
 
 > 反臃肿:里程碑超过 15 条时,把更早内容合并成一行摘要,保持本文件可快速阅读。
