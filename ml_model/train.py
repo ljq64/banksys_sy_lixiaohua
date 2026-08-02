@@ -151,9 +151,23 @@ def evaluate(y_true, y_pred, y_proba) -> dict:
     }
 
 
-# ------------------------------------------------------------------
-# Main training flow
-# ------------------------------------------------------------------
+def _build_feature_metadata(df: pd.DataFrame) -> dict:
+    """Extract value ranges and options for building input forms."""
+    numeric_meta = {}
+    for col in NUMERIC_COLS:
+        numeric_meta[col] = {
+            "min": float(df[col].min()),
+            "max": float(df[col].max()),
+            "default": float(df[col].median()),
+        }
+
+    categorical_meta = {}
+    for col in CATEGORICAL_COLS:
+        categorical_meta[col] = sorted(df[col].unique().tolist())
+
+    return {"numeric": numeric_meta, "categorical": categorical_meta}
+
+
 def train(
     data_path: Path | None = None,
     model_path: Path | None = None,
@@ -232,6 +246,7 @@ def train(
             "pipeline": best_pipeline,
             "label_encoder": label_enc,
             "model_name": best_name,
+            "feature_metadata": _build_feature_metadata(df),
         },
         model_path,
     )
