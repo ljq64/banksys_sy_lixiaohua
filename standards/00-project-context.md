@@ -7,7 +7,7 @@
 
 ## 1. 项目是什么
 
-- **项目名称**:`banksys_sy_lixiaohua`
+- **项目名称**:`banksys_sy_lijiaqi`
 - **一句话目标**:基于银行营销数据,提供交互式数据分析看板与在线认购预测系统。
 - **使用者/受益者**:银行业务分析师、营销人员,用于理解客户特征、预测客户是否会认购定期存款产品。
 - **核心功能**:
@@ -36,7 +36,7 @@
 ## 3. 目录地图
 
 ```text
-banksys_sy_lixiaohua/
+banksys_sy_lijiaqi/
 ├── standards/                    # AI 项目记忆与通用规范
 ├── data/                         # 银行营销数据集(公开,入库)
 │   ├── train.csv                 # 训练集 22500 行
@@ -93,8 +93,8 @@ banksys_sy_lixiaohua/
 
 | 占位符 | 本项目取值 | 说明 |
 |---|---|---|
-| `<APP>` | `banksys_sy_lixiaohua` | 应用名 / 镜像名 / 容器名 |
-| `<DEPLOY_DIR>` | `/opt/banksys_sy_lixiaohua` | 服务器部署目录(如有) |
+| `<APP>` | `banksys_sy_lijiaqi` | 应用名 / 镜像名 / 容器名 |
+| `<DEPLOY_DIR>` | `/opt/banksys_sy_lijiaqi` | 服务器部署目录(如有) |
 | `<PORT>` | `8888` | 服务端口 |
 | `<PYVER>` | `3.11` | Python 版本 |
 | `<HEALTHCHECK>` | `/_stcore/health` | Streamlit 内置健康检查端点 |

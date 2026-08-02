@@ -1,4 +1,4 @@
-# PROGRESS · banksys_sy_lixiaohua 〔本项目活记忆 · 状态机〕
+# PROGRESS · banksys_sy_lijiaqi 〔本项目活记忆 · 状态机〕
 
 > **作用**:这是项目的"存档点"。任意 AI、任意重启会话,读它即可知道当前做到哪、下一步做什么、踩过什么坑。
 > **更新时机**:每完成一个有意义步骤、每次会话结束前。
@@ -67,7 +67,7 @@
 | 2026-08-02 | Streamlit 作为统一框架 | 前后端不分离,Python 一条龙,降低复杂度;数据分析与预测表单用同一框架天然统一 |
 | 2026-08-02 | 不做 CD,仅本地 Docker | 课程目标为跑通 CI 并本地部署,不需要远程服务器 CD |
 | 2026-08-02 | 模型用 LogisticRegression + RandomForest 选优 | 入门级二分类,不需要深度学习;sklearn pipeline 易于保存和复用 |
-| 2026-08-02 | 端口 8888,容器名 banksys_sy_lixiaohua | 课程指定,避免与其他服务冲突 |
+| 2026-08-02 | 端口 8888,容器名 banksys_sy_lijiaqi | 课程指定,避免与其他服务冲突 |
 
 ---
 
